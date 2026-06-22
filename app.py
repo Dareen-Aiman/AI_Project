@@ -16,7 +16,6 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
-from sklearn.neighbors import KNeighborsClassifier
 from xgboost import XGBClassifier
 
 # إعدادات الصفحة الخاصة بالموقع
@@ -70,7 +69,6 @@ if os.path.exists(DATASET_PATH):
         "Decision Tree": DecisionTreeClassifier(random_state=42),
         "Random Forest": RandomForestClassifier(random_state=42),
         "SVM": SVC(probability=True, random_state=42),
-        "KNN": KNeighborsClassifier(),
         "XGBoost (Bonus)": XGBClassifier(random_state=42, eval_metric='logloss')
     }
     
