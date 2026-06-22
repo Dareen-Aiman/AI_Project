@@ -45,10 +45,7 @@ The framework trains, optimizes, and cross-evaluates 5 distinct classification m
 The interactive dashboard exposes three dedicated analytical tabs[cite: 3]:
 * **Tab 1: Confusion Matrix Grid:** Dynamic 2-column evaluation layout tracking actual vs. predicted outcomes across all models[cite: 3].
 * **Tab 2: Receiver Operating Characteristic (ROC):** Plots Sensitivity against Specificity, proving Naive Bayes' leading diagnostic capability score of 0.83[cite: 3].
-* **Tab 3: Feature Importance Allocations:** Extracts Gini-importance metrics from the optimized Random Forest layers, proving that **Plasma Glucose Concentration** and **BMI** carry the primary mathematical weights in diagnosis[cite: 3].
+* **Tab 3: Feature Importance Allocations:** Extracts Gini-importance metrics from the optimized Random Forest layers, proving that **Plasma Glucose Concentration** and **BMI** carry the primary mathematical weights in diagnosis.
 
 ---
 
-## 💻 Local Installation & Deployment
-
-To clone and run this ecosystem locally on your workstation, execute the following commands in your terminal:
