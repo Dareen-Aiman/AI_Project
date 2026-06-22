@@ -25,7 +25,6 @@ st.set_page_config(page_title="Intelligent Diabetes Prediction System", layout="
 st.markdown("""
     <style>
     .main { text-align: left; direction: ltr; }
-    div.stButton > button:first-child { background-color: #009688; color:white; font-size:18px; width: 100%; }
     h1, h2, h3 { color: #1E3A8A; text-align: center; }
     
     /* منع البهتان والتجميد المؤقت عند تغيير القيم */
@@ -56,7 +55,7 @@ if os.path.exists(DATASET_PATH):
     X = df.drop(columns=['Outcome'])
     y = df['Outcome']
     
-    # تحجيم وتجهيز البيانات (Scaling) لضمان دقة أعلى في SVM و KNN
+    # تحجيم وتجهيز البيانات (Scaling) لضمان دقة أعلى في SVM
     scaler = StandardScaler()
     X_scaled = scaler.fit_transform(X)
     
@@ -140,11 +139,16 @@ if os.path.exists(DATASET_PATH):
         st.write("### Evaluation Grid: Actual vs. Predicted Outcomes")
         fig, axes = plt.subplots(2, 3, figsize=(15, 10))
         axes = axes.flatten()
+        
         for i, (name, matrix) in enumerate(confusion_matrices.items()):
             sns.heatmap(matrix, annot=True, fmt='d', cmap='Blues', ax=axes[i], cbar=False)
             axes[i].set_title(f"Confusion Matrix: {name}")
             axes[i].set_xlabel("Predicted Label")
             axes[i].set_ylabel("Actual Label")
+        
+        # إخفاء المربع السادس الفارغ لترتيب الواجهة
+        axes[5].set_visible(False)
+        
         plt.tight_layout()
         st.pyplot(fig)
         
@@ -192,20 +196,19 @@ if os.path.exists(DATASET_PATH):
         skin = st.number_input("Skin Thickness (mm)", min_value=0, max_value=100, value=20)
         age = st.number_input("Age (Years)", min_value=21, max_value=100, value=33)
 
-    if st.button("🚀 Run AI Diagnostic Prediction"):
-        # تجهيز بيانات المريض المدخلة بنفس الطريقة وتطبيق الـ Scaling
-        input_data = np.array([[pregnancies, glucose, bp, skin, insulin, bmi, pedigree, age]])
-        input_scaled = scaler.transform(input_data)
-        
-        # استخدام النموذج المحفوظ للتنبؤ
-        prediction = best_model.predict(input_scaled)
-        prediction_proba = best_model.predict_proba(input_scaled)[0][1]
-        
-        st.write("---")
-        if prediction[0] == 1:
-            st.error(f"🚨 **Diagnostic Result:** High risk of Diabetes detected. (Model Confidence: {prediction_proba*100:.1f}%)")
-        else:
-            st.success(f"💚 **Diagnostic Result:** Patient is healthy and clear. (Model Confidence: {(1-prediction_proba)*100:.1f}%)")
+    # حساب التنبؤ تلقائياً وفوراً بمجرد تغيير المدخلات (تخلصنا من تعليق الـ session state والزر)
+    input_data = np.array([[pregnancies, glucose, bp, skin, insulin, bmi, pedigree, age]])
+    input_scaled = scaler.transform(input_data)
+    
+    # استخدام النموذج المحفوظ للتنبؤ
+    prediction = best_model.predict(input_scaled)
+    prediction_proba = best_model.predict_proba(input_scaled)[0][1]
+    
+    st.write("---")
+    if prediction[0] == 1:
+        st.error(f"🚨 **Diagnostic Result:** High risk of Diabetes detected. (Model Confidence: {prediction_proba*100:.1f}%)")
+    else:
+        st.success(f"💚 **Diagnostic Result:** Patient is healthy and clear. (Model Confidence: {(1-prediction_proba)*100:.1f}%)")
 
 else:
     # رسالة أمان في حال لم يجد ملف الداتاسيت في نفس المجلد
